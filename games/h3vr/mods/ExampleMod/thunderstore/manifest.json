@@ -4,6 +4,6 @@
   "website_url": "https://github.com/dreukrag/h3vr_modding",
   "description": "Template mod: logs scene loads. Copy this folder to start a new mod.",
   "dependencies": [
-    "BepInEx-BepInExPack_H3VR-5.4.1101"
+    "BepInEx-BepInExPack_H3VR-5.4.1700"
   ]
 }
