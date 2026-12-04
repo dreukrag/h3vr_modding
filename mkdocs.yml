@@ -1,5 +1,5 @@
 site_name: H3VR Modding Knowledge Base
-repo_url: https://github.com/OWNER/h3vr-modding
+repo_url: https://github.com/dreukrag/h3vr_modding
 edit_uri: edit/main/docs/
 theme:
   name: material
