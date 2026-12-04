@@ -1,0 +1,25 @@
+# .NET
+bin/
+obj/
+*.user
+.vs/
+.idea/
+*.suo
+
+# Packaging / docs output
+dist/
+site/
+
+# Local game references: never commit the game's own DLLs
+lib/
+*.local.props
+
+# Unity (MeatKit projects)
+games/**/unity/**/[Ll]ibrary/
+games/**/unity/**/[Tt]emp/
+games/**/unity/**/[Oo]bj/
+games/**/unity/**/[Bb]uild/
+games/**/unity/**/[Bb]uilds/
+games/**/unity/**/[Ll]ogs/
+games/**/unity/**/[Uu]ser[Ss]ettings/
+games/**/unity/**/AssetBundles/

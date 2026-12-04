@@ -1,0 +1,36 @@
+<Project>
+  <!-- Pull in the repo-wide props first. -->
+  <Import Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)../'))" />
+
+  <PropertyGroup>
+    <!--
+      VERIFY: the target framework must match the Unity/Mono runtime of the current H3VR build.
+      For years H3VR ran on Unity 5.6 (mods targeted net35). If the game has moved to a newer
+      Unity, switch this to netstandard2.1 (or whatever the community template uses today).
+    -->
+    <TargetFramework>net35</TargetFramework>
+    <!-- Lets net35 build on any OS without the .NET Framework installed. -->
+    <FrameworkPathOverride Condition="'$(TargetFramework)' == 'net35'" />
+
+    <!-- Optional: set this in a gitignored H3VR.local.props to copy builds into your game install. -->
+    <H3VRPluginsDir></H3VRPluginsDir>
+  </PropertyGroup>
+
+  <Import Project="$(MSBuildThisFileDirectory)H3VR.local.props" Condition="Exists('$(MSBuildThisFileDirectory)H3VR.local.props')" />
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+    <PackageReference Include="BepInEx.Core" Version="5.4.*" PrivateAssets="all" />
+    <PackageReference Include="BepInEx.PluginInfoProps" Version="2.*" PrivateAssets="all" />
+    <!--
+      Stripped and publicized game + Unity assemblies, published by the H3VR modding community.
+      Pin this to the version that matches the game build you target (check nuget.org for "H3VR.GameLibs").
+    -->
+    <PackageReference Include="H3VR.GameLibs" Version="*" PrivateAssets="all" />
+  </ItemGroup>
+
+  <!-- Copy the built DLL straight into the game's BepInEx plugins folder when configured. -->
+  <Target Name="CopyToGame" AfterTargets="Build" Condition="'$(H3VRPluginsDir)' != ''">
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(H3VRPluginsDir)/$(AssemblyName)" />
+  </Target>
+</Project>

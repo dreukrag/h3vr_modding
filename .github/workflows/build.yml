@@ -1,0 +1,37 @@
+name: Build mods
+
+on:
+  push:
+    branches: [main]
+    paths: ["games/**", "tools/**", "Directory.Build.props", "NuGet.Config", ".github/workflows/build.yml"]
+  pull_request:
+    paths: ["games/**", "tools/**", "Directory.Build.props", "NuGet.Config", ".github/workflows/build.yml"]
+
+jobs:
+  h3vr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "8.0.x"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build
+        run: dotnet build games/h3vr/H3VR.Mods.sln -c Release
+
+      - name: Package every mod
+        run: |
+          for mod in games/h3vr/mods/*/; do
+            [ -f "$mod/thunderstore/manifest.json" ] || continue
+            python tools/package.py "$mod"
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: h3vr-mods
+          path: dist/*.zip

@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <AssemblyName>ExampleMod</AssemblyName>
+    <RootNamespace>ExampleMod</RootNamespace>
+    <Product>ExampleMod</Product>
+    <Version>0.1.0</Version>
+    <!-- Used by BepInEx.PluginInfoProps to generate MyPluginInfo -->
+    <BepInExPluginGuid>com.example.h3vr.examplemod</BepInExPluginGuid>
+    <BepInExPluginName>Example Mod</BepInExPluginName>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,31 @@
+site_name: H3VR Modding Knowledge Base
+repo_url: https://github.com/OWNER/h3vr-modding
+edit_uri: edit/main/docs/
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.instant
+    - search.highlight
+    - content.code.copy
+  palette:
+    scheme: slate
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight
+  - tables
+  - toc:
+      permalink: true
+nav:
+  - Home: index.md
+  - H3VR:
+      - Overview: h3vr/index.md
+      - Getting started: h3vr/getting-started.md
+      - Game API notes: h3vr/game-api.md
+      - Tooling & ecosystem: h3vr/ecosystem.md
+      - Publishing: h3vr/publishing.md
+  - H3VR 2:
+      - Overview: h3vr2/index.md
+  - Contributing: contributing.md

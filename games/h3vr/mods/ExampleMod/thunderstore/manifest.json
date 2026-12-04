@@ -1,0 +1,9 @@
+{
+  "name": "ExampleMod",
+  "version_number": "0.1.0",
+  "website_url": "https://github.com/OWNER/h3vr-modding",
+  "description": "Template mod: logs scene loads. Copy this folder to start a new mod.",
+  "dependencies": [
+    "BepInEx-BepInExPack_H3VR-5.4.1101"
+  ]
+}

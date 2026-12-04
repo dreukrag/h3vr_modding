@@ -1,0 +1,7 @@
+<Project>
+  <!-- Copy to H3VR.local.props (gitignored) and point at your BepInEx plugins folder,
+       e.g. an r2modman profile: ...\r2modmanPlus-local\H3VR\profiles\Dev\BepInEx\plugins -->
+  <PropertyGroup>
+    <H3VRPluginsDir>C:\path\to\BepInEx\plugins</H3VRPluginsDir>
+  </PropertyGroup>
+</Project>
