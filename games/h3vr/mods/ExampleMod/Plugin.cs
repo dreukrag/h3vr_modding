@@ -32,8 +32,8 @@ namespace ExampleMod
         }
     }
 
-    // Example Harmony patch. Before enabling, confirm the target type and method
-    // exist in the current Assembly-CSharp.dll (open it in dnSpy or ILSpy).
+    // Example Harmony patch. FVRFireArm.Awake exists as of H3VR.GameLibs 1.120.26;
+    // re-check targets in dnSpy/ILSpy after game updates.
     //
     // [HarmonyPatch(typeof(FistVR.FVRFireArm), "Awake")]
     // internal static class FireArmAwakePatch

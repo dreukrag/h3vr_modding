@@ -1,6 +1,6 @@
 # Game API notes (H3VR)
 
-> Last checked against game build: **TODO**
+> Last checked against: **H3VR.GameLibs 1.120.26** (type names and base classes in the table below)
 
 These notes describe the game's own code in `Assembly-CSharp.dll`. It is not a stable API, so it can change with any update. Confirm names in a decompiler before relying on them.
 

@@ -4,9 +4,8 @@
 
   <PropertyGroup>
     <!--
-      VERIFY: the target framework must match the Unity/Mono runtime of the current H3VR build.
-      For years H3VR ran on Unity 5.6 (mods targeted net35). If the game has moved to a newer
-      Unity, switch this to netstandard2.1 (or whatever the community template uses today).
+      H3VR runs on Unity 5.6 / Mono with .NET 3.5. Checked: H3VR.GameLibs 1.120.26 only ships
+      lib/net35, and Assembly-CSharp references the single pre-2017.2 UnityEngine assembly.
     -->
     <TargetFramework>net35</TargetFramework>
     <!-- Lets net35 build on any OS without the .NET Framework installed. -->
@@ -23,10 +22,13 @@
     <PackageReference Include="BepInEx.Core" Version="5.4.*" PrivateAssets="all" />
     <PackageReference Include="BepInEx.PluginInfoProps" Version="2.*" PrivateAssets="all" />
     <!--
-      Stripped and publicized game + Unity assemblies, published by the H3VR modding community.
-      Pin this to the version that matches the game build you target (check nuget.org for "H3VR.GameLibs").
+      Game assemblies (Assembly-CSharp, -firstpass, UnityEngine.UI), published on nuget.bepinex.dev.
+      The H3VR.GameLibs package on nuget.org is an empty placeholder; NuGet.Config adds the BepInEx feed.
+      Bump this when the game updates (list versions: https://nuget.bepinex.dev/v3/search?q=H3VR.GameLibs).
     -->
-    <PackageReference Include="H3VR.GameLibs" Version="*" PrivateAssets="all" />
+    <PackageReference Include="H3VR.GameLibs" Version="1.120.26" PrivateAssets="all" />
+    <!-- GameLibs doesn't include UnityEngine.dll; this provides the matching Unity 5.6 one. -->
+    <PackageReference Include="UnityEngine.Modules" Version="5.6.7" IncludeAssets="compile" PrivateAssets="all" />
   </ItemGroup>
 
   <!-- Copy the built DLL straight into the game's BepInEx plugins folder when configured. -->
